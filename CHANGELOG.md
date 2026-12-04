@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 
 ### Dependencies
 - Bump portainer/portainer (#529).
+- Bump the docker-images group across 13 directories with 13 updates (#530).
 
 ## [2026-11-28]
 
