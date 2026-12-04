@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-04]
+
+### Added
+- `docker/arcane` — Update pinned images from Git (#527).
+
 ## [2026-11-28]
 
 ### Changed
