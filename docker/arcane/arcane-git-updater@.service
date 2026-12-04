@@ -1,0 +1,10 @@
+[Unit]
+Description=Update Arcane %i from Git pins
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/arcane-git-updater/%i.env
+ExecStart=/usr/bin/python3 %h/.local/lib/arcane-git-updater/update-from-git.py %i
+TimeoutStartSec=10min
