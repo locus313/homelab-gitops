@@ -40,5 +40,8 @@ enrollment token. The token is also present in the container environment;
 Docker administrators can read it.
 
 The agent's health and connectivity should be checked in Arcane; no Traefik
-router is needed for the outbound-only agent. Do not enable automatic agent
-updates independently of the manager: validate and upgrade them together.
+router is needed for the outbound-only agent. Validate manager and agent
+versions together before upgrading them.
+
+For the optional host-side Git pin updater, including its independent-timer
+and recovery limitations, see the [manager README](../arcane/README.md#independent-git-pin-updater).

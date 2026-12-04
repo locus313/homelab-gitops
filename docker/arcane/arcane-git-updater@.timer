@@ -1,0 +1,11 @@
+[Unit]
+Description=Check Arcane %i Git pins hourly
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=5m
+Unit=arcane-git-updater@%i.service
+
+[Install]
+WantedBy=timers.target
