@@ -10,6 +10,9 @@ All notable changes to this project will be documented in this file.
 ### Changed
 - `docker/plex` — Update image to 1.43.6.11212-fa660d0cd (#528).
 
+### Dependencies
+- Bump portainer/portainer (#529).
+
 ## [2026-11-28]
 
 ### Changed
