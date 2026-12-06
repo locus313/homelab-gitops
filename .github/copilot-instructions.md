@@ -44,6 +44,7 @@ http:
 - Traefik log: `${DOCKER_BASE_PATH}/traefik/logs/traefik.log`
 - Service discovery: check Traefik logs and container labels; the Traefik dashboard is disabled
 - Network membership: `docker network inspect proxynet`
+- SSH timeouts: run `getent ahosts <target>`, then a bounded read-only probe: `ssh -vv -o BatchMode=yes -o ConnectTimeout=8 <target> true`. Classify the failure as name resolution, connection, host-key/key exchange, or authentication; retry a transient failure once. Make no host changes until the probe succeeds.
 
 ## Terraform
 
