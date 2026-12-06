@@ -7,6 +7,9 @@ All notable changes to this project will be documented in this file.
 ### Changed
 - `agent` — Add SSH timeout preflight (#531).
 
+### Fixed
+- `docker/mail-archiver` — Correct health check host (#532).
+
 ## [2026-12-04]
 
 ### Added
