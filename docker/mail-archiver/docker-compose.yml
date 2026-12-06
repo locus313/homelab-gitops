@@ -3,6 +3,22 @@ services:
     image: s1t5/mailarchiver:2611.3.1
     container_name: mail-archiver
     restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - -o
+        - /dev/null
+        - --max-time
+        - "4"
+        - -H
+        - "Host: mail-archiver.${TRAEFIK_BASE_DOMAIN}"
+        - http://localhost:5000/
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
     depends_on:
       mail-archiver-db:
         condition: service_healthy
