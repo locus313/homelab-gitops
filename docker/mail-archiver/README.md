@@ -54,6 +54,10 @@ On first access, log in with the credentials defined in `MAIL_ARCHIVER_ADMIN_USE
 
 > **Note:** HTTPS is handled by Traefik — the application itself only serves HTTP on port 5000.
 
+The container health check sends the configured hostname in its `Host` header
+to satisfy `AllowedHosts`. Without it, the image's localhost check returns 400
+and Traefik removes the unhealthy container from routing.
+
 ## Features
 
 - Automated archiving from IMAP and Microsoft 365 accounts
