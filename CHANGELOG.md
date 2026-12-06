@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-06]
+
+### Changed
+- `agent` — Add SSH timeout preflight (#531).
+
 ## [2026-12-04]
 
 ### Added
