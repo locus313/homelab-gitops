@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Dependencies
 - Bump actions/setup-node (#533).
+- Bump the terraform-providers group across 2 directories with 2 updates (#534).
 
 ## [2026-12-06]
 
