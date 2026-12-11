@@ -1,6 +1,6 @@
 services:
   arcane-agent:
-    image: ghcr.io/getarcaneapp/agent:v3.2.1
+    image: ghcr.io/getarcaneapp/agent:v3.3.1
     container_name: arcane-agent
     restart: unless-stopped
     stop_grace_period: 15s

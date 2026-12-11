@@ -1,6 +1,6 @@
 services:
   hermes-agent:
-    image: nousresearch/hermes-agent:v0.23.5
+    image: nousresearch/hermes-agent:v0.23.6
     container_name: hermes-agent
     restart: unless-stopped
     command: ["gateway", "run"]
