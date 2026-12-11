@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 ### Dependencies
 - Bump actions/setup-node (#533).
 - Bump the terraform-providers group across 2 directories with 2 updates (#534).
+- Bump the docker-images group across 10 directories with 11 updates (#535).
 
 ## [2026-12-06]
 
