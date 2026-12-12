@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-12]
+
+### Changed
+- `terraform/arcane` — Retire arcane pilot (#536).
+
 ## [2026-12-11]
 
 ### Dependencies
