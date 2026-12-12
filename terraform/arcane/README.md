@@ -1,32 +1,20 @@
-# Arcane Terraform pilot and migrations
+# Arcane Terraform and migrations
 
-This workspace manages the isolated pilot and explicitly enabled service
-migrations on Arcane's local Docker host (dh02) and the enrolled dh01 agent.
+This workspace manages explicitly enabled service migrations on Arcane's
+local Docker host (dh02) and the enrolled dh01 agent.
 The [community provider](https://registry.terraform.io/providers/HellsCrimson/arcane/2.0.0)
 requires Terraform 1.11 or later.
 
 ## Setup
 
 1. Bootstrap [Arcane on dh02](../../docker/arcane/README.md), and store its
-   API key in Bitwarden. Make sure this change is merged to `main` before
-   enabling the pilot: Arcane pulls its Compose file from that branch.
+   API key in Bitwarden.
 2. Copy `.envrc.example` to `.envrc`, set the Arcane API URL and the existing
    service values, and update the Bitwarden item names as needed. Run
    `direnv allow`.
 3. Run `direnv exec . terraform init` and
    `direnv exec . terraform plan`. Initially, only the Git repository is
    created. Review and apply the plan.
-4. Set `TF_VAR_enable_pilot=true` in `.envrc`, then review another plan and
-   apply it. The provider creates and starts a separate `arcane-pilot`
-   project on the local manager host.
-5. Verify the pilot URL and its `ARCANE_PILOT_VALUE` container environment.
-   Change `pilot_value`, apply again, and redeploy the pilot in Arcane before
-   checking the container: provider 2.0.0 updates the project environment
-   but does not itself redeploy on an environment-only change. The pilot's
-   GitOps sync enables full-directory syncing to test supporting files; follow
-   the verification steps in the [pilot README](../../docker/arcane-pilot/README.md)
-   after applying the Terraform change and syncing from Git. Confirm other
-   Portainer-managed stacks are unchanged.
 
 ### Migrating an existing environment
 
@@ -63,8 +51,7 @@ After this change is merged:
    that reviewed plan. This removes the Portainer-managed container.
 2. In `terraform/arcane/.envrc`, set `TF_VAR_enable_it_tools=true`. From
    `terraform/arcane`, run `direnv exec . terraform plan`. Confirm it only
-   creates `arcane_gitops_sync.it_tools` and does not replace or change the
-   pilot; then apply.
+   creates `arcane_gitops_sync.it_tools`; then apply.
 3. Verify `https://it-tools.<your-domain>` works, the `it-tools` container is
    running on dh02, and the project is Git-managed in Arcane.
 
@@ -713,62 +700,6 @@ module and apply the Portainer workspace. Data remains under
 `${DOCKER_BASE_PATH}/gitea`; restore it from backup only if it was changed or
 corrupted.
 
-The pilot also tests a fake `ARCANE_PILOT_SECRET_CANARY` through
-`arcane_global_variable.value_wo`. The provider documents `value_wo` as
-write-only, so Terraform does not store it in state or saved plans. The
-variable is scoped to Arcane's local environment (`0`) and is not automatically
-injected into every container; the pilot Compose file explicitly references it.
-This is environment-scoped, not project-scoped: any Compose project on the
-local host could reference the key. Arcane encrypts secret values in its
-database, but writes the decrypted value to `.env.global` in the projects
-directory for Compose interpolation. That host-side file is plaintext, so this
-test uses only a fake value. Review host file access and secret rotation before
-considering real credentials.
-
-Never put production secrets into the pilot's `environment_variables` map:
-its values may be stored in Terraform state. This IT Tools migration has no
-secrets. Stirling PDF uses the environment-scoped global-secret pattern
-documented above; keep other secret-bearing services out of scope until their
-secret handling and rotation paths are reviewed. Stateful services require a
-service-specific backup, restore, and rollback rehearsal; the Ombi and Stirling
-PDF rehearsals validate only their own bind mounts.
-
-This change rotates the fake canary from version 1 to version 2. After merging
-it, run these steps from this workspace:
-
-1. Run `direnv exec . terraform plan` and confirm it only updates
-   `arcane_global_variable.pilot_secret_canary[0]`, with no destroys and no
-   canary value in the output. Apply that reviewed plan.
-2. In Arcane, open **Projects → arcane-pilot** and click **Redeploy** so the
-   pilot loads the rotated value.
-3. Verify the fake canary is absent from state:
-
-   ```bash
-   direnv exec . terraform state show 'arcane_global_variable.pilot_secret_canary[0]'
-   ```
-
-   Confirm `value_wo` is shown as write-only, `value_wo_version` is `2`, and
-   the canary value is absent.
-4. Verify the new fake value is present without printing it:
-
-   ```bash
-   docker inspect --format '{{range .Config.Env}}{{println .}}{{end}}' arcane-pilot \
-     | grep -Fqx 'ARCANE_PILOT_SECRET_CANARY=not-a-secret-rotated-test-value'
-   ```
-
-   Confirm the old fake value is absent without printing container variables:
-
-   ```bash
-   if docker inspect --format '{{range .Config.Env}}{{println .}}{{end}}' arcane-pilot \
-     | grep -Fqx 'ARCANE_PILOT_SECRET_CANARY=not-a-secret-test-value'; then
-     echo "Old fake canary value is still present" >&2
-     exit 1
-   fi
-   ```
-
-   Also confirm Arcane still marks the variable as secret. Other containers
-   must not receive it automatically.
-
 ## Stateful and secret-bearing migration: Hermes Agent
 
 Hermes Agent is prepared for migration on dh02 and remains disabled until its
@@ -1146,7 +1077,7 @@ rehearsal validates its own configuration backup path, not other services.
   corrupted.
 
 Destroying an Arcane GitOps sync removes its project, containers, and networks
-but leaves volumes and files. Disabling `enable_pilot`, `enable_it_tools`, or
-`enable_ombi` after creation therefore removes that project. Only apply this to
-the pilot and explicitly migrated services; follow each migration procedure
-above for Portainer ownership transfers.
+but leaves volumes and files. Disabling `enable_it_tools` or `enable_ombi`
+after creation therefore removes that project. Apply this only to explicitly
+migrated services; follow each migration procedure above for Portainer
+ownership transfers.

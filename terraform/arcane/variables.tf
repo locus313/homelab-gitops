@@ -21,12 +21,6 @@ variable "backup_path" {
   default     = "/mnt/backups"
 }
 
-variable "enable_pilot" {
-  description = "Create and start the isolated Arcane pilot on the local Docker host"
-  type        = bool
-  default     = false
-}
-
 variable "enable_handbrake" {
   description = "Create and start HandBrake on dh02 after removing its Portainer stack"
   type        = bool
@@ -438,12 +432,6 @@ variable "pgid" {
   default     = 1000
 }
 
-variable "pilot_value" {
-  description = "Non-secret marker used to verify pilot environment propagation"
-  type        = string
-  default     = "terraform-managed"
-}
-
 variable "puid" {
   description = "User ID for Gitea, HandBrake, Home Assistant, MeTube, NetbootXYZ, Ombi, and Plex container file ownership"
   type        = number
@@ -451,7 +439,7 @@ variable "puid" {
 }
 
 variable "repo_url" {
-  description = "Public Git repository URL for the pilot"
+  description = "Public Git repository URL for Arcane Git syncs"
   type        = string
   default     = "https://github.com/locus313/homelab-gitops"
 }

@@ -1,5 +1,8 @@
 # Keep existing values when migrating from ../portainer/.envrc; in particular,
 # Terraform cannot compare the old values of write-only secrets in a plan.
+# Install this version with tfenv before loading the environment.
+export TFENV_TERRAFORM_VERSION="1.11.4"
+
 if ! bw status 2>/dev/null | grep -q '"status":"unlocked"'; then
   log_error "Bitwarden vault is locked. Run: export BW_SESSION=\$(bw unlock --raw)"
   return 1
@@ -88,9 +91,6 @@ if [ -z "$ARCANE_API_KEY" ]; then
   return 1
 fi
 export ARCANE_API_KEY
-
-# Enable only after the pilot Compose file has been merged to main.
-# export TF_VAR_enable_pilot="true"
 
 # Enable only after the HandBrake Portainer stack has been removed.
 # export TF_VAR_enable_handbrake="true"
