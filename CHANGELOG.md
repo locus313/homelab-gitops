@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 - `terraform/arcane` — Retire arcane pilot (#536).
+- Improve agent guidance after Arcane cleanup (#537).
 
 ## [2026-12-11]
 
