@@ -1063,8 +1063,8 @@ rehearsal validates its own configuration backup path, not other services.
   `inject_into_containers = false` and reference a secret only in the intended
   Compose file; any project in that environment could still reference it.
   `pre_deploy_env_wo` is only for a pre-deploy script, not the deployed
-  Compose project's environment. Do not migrate real secrets until the fake
-  rotation test above passes and this environment-wide scope is accepted.
+  Compose project's environment. Review secret rotation and accept this
+  environment-wide scope before migrating real secrets.
 - **Data:** Record every bind mount and named volume. Back up application data
   separately from Arcane's project files and verify a restore before cutover.
   The provider's GitOps `mode = "backup"` backs up project files to Git; it
@@ -1076,8 +1076,13 @@ rehearsal validates its own configuration backup path, not other services.
   stack; restore application data from backup only if it was changed or
   corrupted.
 
-Destroying an Arcane GitOps sync removes its project, containers, and networks
-but leaves volumes and files. Disabling `enable_it_tools` or `enable_ombi`
-after creation therefore removes that project. Apply this only to explicitly
-migrated services; follow each migration procedure above for Portainer
-ownership transfers.
+Destroying an Arcane GitOps sync can remove its project, containers, and
+networks, but leaves volumes and files. Disabling `enable_it_tools` or
+`enable_ombi` after creation therefore removes that sync. Apply this only to
+explicitly migrated services; follow each migration procedure above for
+Portainer ownership transfers.
+
+After applying a removal, verify the project is absent in Arcane and check the
+target host for remaining containers using read-only Docker commands. Report
+any retained volumes or files separately; do not delete them without approval.
+If either check cannot be performed, record it as pending.
