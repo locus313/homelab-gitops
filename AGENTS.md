@@ -98,6 +98,9 @@ Agents cannot unlock Bitwarden, so they cannot run `plan` or `apply`. Ask the us
 
 **Runtime access:** Ask the user for the SSH target. Use read-only commands by default (`docker logs`, `docker ps`, `docker inspect`). Run a host-changing command only after the user explicitly approves the specific operation and host; execute only that approved operation. Use `ssh.exe` or `scp.exe` when the user specifies them. Keep hostnames and usernames out of this public repo.
 
+**Service removal:** After a reviewed apply, follow the read-only verification
+checklist in `terraform/arcane/README.md`; report unavailable checks as pending.
+
 ## Testing
 
 This is a configuration repo — validation replaces unit tests.
@@ -110,6 +113,11 @@ This is a configuration repo — validation replaces unit tests.
 | Validate Terraform | `cd terraform/<workspace> && terraform init -backend=false && terraform validate` |
 | Preview infrastructure | `cd terraform/<workspace> && terraform plan` (user runs it) |
 | Mermaid syntax | `npm i --no-save --no-package-lock mermaid@11 jsdom && git ls-files '*.md' \| xargs node .github/scripts/check-mermaid.mjs` (remove `node_modules` afterwards) |
+
+If local Terraform is older than a workspace's `required_version`, check
+`tfenv list` and use an installed compatible version with
+`TFENV_TERRAFORM_VERSION=<version> terraform ...` for backend-free validation.
+The user still runs plans and applies through direnv.
 
 `.pre-commit-config.yaml` runs `yamllint` and `terraform fmt` locally; install with `pre-commit install`. CI checks live in `.github/workflows/`; read the workflow file for what a check enforces.
 
