@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-18]
+
+### Dependencies
+- Bump peter-evans/create-pull-request (#538).
+
 ## [2026-12-12]
 
 ### Changed
