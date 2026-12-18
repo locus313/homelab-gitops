@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 ### Dependencies
 - Bump peter-evans/create-pull-request (#538).
 - Bump bpg/proxmox (#539).
+- Bump the docker-images group across 9 directories with 12 updates (#540).
 
 ## [2026-12-12]
 
