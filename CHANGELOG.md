@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 - Bump peter-evans/create-pull-request (#538).
 - Bump bpg/proxmox (#539).
 - Bump the docker-images group across 9 directories with 12 updates (#540).
+- Bump nousresearch/hermes-agent in /docker/hermes-agent (#541).
 
 ## [2026-12-12]
 
