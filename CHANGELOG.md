@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Dependencies
 - Bump peter-evans/create-pull-request (#538).
+- Bump bpg/proxmox (#539).
 
 ## [2026-12-12]
 
