@@ -1,6 +1,6 @@
 services:
   mail-archiver:
-    image: s1t5/mailarchiver:2611.3.1
+    image: s1t5/mailarchiver:2612.1
     container_name: mail-archiver
     restart: unless-stopped
     healthcheck:
