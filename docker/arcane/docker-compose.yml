@@ -1,6 +1,6 @@
 services:
   arcane:
-    image: ghcr.io/getarcaneapp/manager:v3.4.0
+    image: ghcr.io/getarcaneapp/manager:v3.5.0
     container_name: arcane
     restart: unless-stopped
     networks:
