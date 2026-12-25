@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026-12-25]
+
+### Dependencies
+- Bump the terraform-providers group across 3 directories with 3 updates (#542).
+
 ## [2026-12-18]
 
 ### Dependencies
