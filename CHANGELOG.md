@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Dependencies
 - Bump the terraform-providers group across 3 directories with 3 updates (#542).
+- Bump s1t5/mailarchiver in /docker/mail-archiver (#544).
 
 ## [2026-12-18]
 
