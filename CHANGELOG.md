@@ -10,6 +10,9 @@ All notable changes to this project will be documented in this file.
 - Bump the docker-images group across 10 directories with 11 updates (#547).
 - Bumped `gitea/gitea` from 28.5.0 to 29.0.0 in `/docker/gitea`.
 
+### Added
+- `docker/hermes-agent` — Replace deprecated dashboard with gateway Webapp (#549).
+
 ## [2026-12-25]
 
 ### Dependencies
