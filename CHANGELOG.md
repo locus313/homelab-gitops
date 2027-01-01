@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 ### Dependencies
 - Bump peter-evans/create-pull-request (#545).
 - Bump portainer/portainer (#546).
+- Bump the docker-images group across 10 directories with 11 updates (#547).
 
 ## [2026-12-25]
 
