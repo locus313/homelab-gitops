@@ -1,6 +1,6 @@
 services:
   netdata:
-    image: netdata/netdata:v2.13.1
+    image: netdata/netdata:v2.13.2
     container_name: netdata
     restart: unless-stopped
     pid: host
