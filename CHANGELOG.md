@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 - Bump peter-evans/create-pull-request (#545).
 - Bump portainer/portainer (#546).
 - Bump the docker-images group across 10 directories with 11 updates (#547).
+- Bumped `gitea/gitea` from 28.5.0 to 29.0.0 in `/docker/gitea`.
 
 ## [2026-12-25]
 
