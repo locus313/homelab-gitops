@@ -221,3 +221,8 @@ Default canonical labels (`needs-triage`, `needs-info`, `ready-for-agent`, `read
 ### Domain docs
 
 Single-context. See `docs/agents/domain.md`.
+
+## Shared skills
+
+Source: `@url:https://github.com/mattpocock/skills`.
+In Hermes, call `skill_view` for matching work: `writing-for-agents` (agent docs), `codebase-design` (modules/interfaces), `domain-modeling` (domain models/ADRs), `pr` (PR bodies). No slash commands needed; profile skills update weekly.
